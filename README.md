@@ -3,6 +3,12 @@
 This repository implements a staged vocabulary workflow for matrices using
 pubmate defining nanopublications.
 
+## The vocabulary as RDF
+
+The whole Matrix Vocabulary is available as one Turtle file: <https://eu-parc.github.io/matrix-vocabulary/vocabulary.ttl>. It holds the vocabulary's metadata (description, licence, publisher, repository, keywords, preferred prefix and namespace) and every approved term as Nanodash shows it, each as stated in its current nanopublication.
+
+The `pages.yaml` workflow builds it from the nanopub network with [`scripts/export_vocabulary_rdf.py`](scripts/export_vocabulary_rdf.py), on every push to `main` and weekly, and publishes it with the GitHub Pages site. To build it locally: `uv run --no-project --with rdflib python scripts/export_vocabulary_rdf.py matrix --output vocabulary.ttl`.
+
 ## Proposing a new matrix
 
 All new matrix info can be added to one or more `*.yaml` files following this
